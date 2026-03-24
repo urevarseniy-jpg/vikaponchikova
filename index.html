@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Вика Пончикова ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fef6f2 0%, #faf1ec 100%);
+            color: #2c2b28;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* плавающие фоновые сердечки */
+        .bg-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1rem;
+            opacity: 0.15;
+            z-index: 0;
+            user-select: none;
+            animation: floatHeart 20s linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.15;
+            }
+            80% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 620px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 52px 44px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f3e5df;
+            transition: all 0.2s;
+        }
+
+        .name {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .name h2 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #b87c5a;
+            letter-spacing: -0.2px;
+        }
+
+        .initial {
+            width: 56px;
+            height: 56px;
+            background: #f5ede8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+            font-weight: 500;
+            color: #c28a66;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .initial:hover {
+            transform: scale(1.02);
+            background: #f7f0ec;
+        }
+
+        .message {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #3a3532;
+        }
+
+        .message p {
+            margin-bottom: 24px;
+        }
+
+        .signature {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #f0e2db;
+            font-size: 16px;
+            color: #b87c5a;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        /* контейнер для всплывающих сердечек */
+        .click-heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .floating-heart {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.3rem;
+            animation: riseFade 1.2s ease-out forwards;
+        }
+
+        @keyframes riseFade {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.8);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-75px) scale(1.2);
+            }
+        }
+
+        .heart-btn {
+            background: none;
+            border: 1.5px solid #e9dbd4;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #b07d5e;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 32px;
+            font-family: inherit;
+        }
+
+        .heart-btn:hover {
+            background: #fff9f6;
+            border-color: #d4b6a8;
+            color: #9b6a4b;
+            transform: scale(1.02);
+        }
+
+        .heart-btn i {
+            font-size: 16px;
+            transition: 0.1s;
+        }
+
+        @media (max-width: 520px) {
+            .card {
+                padding: 36px 28px;
+            }
+            .message {
+                font-size: 15px;
+            }
+            .name h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="click-heart-container" id="heartContainer"></div>
+
+<div class="container">
+    <div class="card">
+        <div class="name">
+            <div class="initial" id="avatarClick">
+                <span>В</span>
+            </div>
+            <h2>Вика Пончикова</h2>
+        </div>
+
+        <div class="message">
+            <p>Мне хорошо, когда ты рядом. С тобой легко, спокойно и одновременно интересно. Ты — человек, с которым хочется делиться тем, что внутри, и это большая редкость.</p>
+            <p>Я тебя люблю. Не потому что так принято говорить, а потому что это правда. Ты мне важна.</p>
+            <div class="signature">
+                твой Сеня
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="heart-btn" id="heartButton">
+                <i>❤️</i> для Вики
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const heartContainer = document.getElementById('heartContainer');
+    
+    function createHeartAt(x, y, emoji = '❤️') {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.innerHTML = emoji;
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        heart.style.fontSize = (Math.random() * 18 + 16) + 'px';
+        const colors = ['#c28a66', '#d49c7a', '#e6b8a0', '#b87c5a'];
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heartContainer.appendChild(heart);
+        setTimeout(() => {
+            heart.remove();
+        }, 1200);
+    }
+
+    function burstHeartsAround(element, count = 12, emoji = '❤️') {
+        const rect = element.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = Math.random() * 60 + 20;
+            const offsetX = Math.cos(angle) * radius;
+            const offsetY = Math.sin(angle) * radius;
+            setTimeout(() => {
+                const heartVariants = ['❤️', '🧡', '💖', '💗', '🩷'];
+                const finalEmoji = emoji === '❤️' ? heartVariants[Math.floor(Math.random() * heartVariants.length)] : emoji;
+                createHeartAt(centerX + offsetX, centerY + offsetY, finalEmoji);
+            }, i * 35);
+        }
+    }
+
+    // кнопка
+    const btn = document.getElementById('heartButton');
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        burstHeartsAround(btn, 18, '❤️');
+        
+        // временный эффект на кнопке
+        const icon = btn.querySelector('i');
+        icon.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+            icon.style.transform = '';
+        }, 200);
+    });
+
+    // клик на аватар
+    const avatar = document.getElementById('avatarClick');
+    avatar.addEventListener('click', (e) => {
+        burstHeartsAround(avatar, 14, '💖');
+    });
+
+    // клик в любом месте карточки — тоже сердечко
+    const card = document.querySelector('.card');
+    card.addEventListener('click', (e) => {
+        if (e.target.closest('.heart-btn') || e.target.closest('.initial')) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX;
+        const y = e.clientY;
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+            createHeartAt(x, y, '❤️');
+        }
+    });
+
+    // фоновые плавающие сердечки (лёгкий декор)
+    function createBackgroundHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'bg-heart';
+        const heartsList = ['❤️', '🧡', '💖', '🩷'];
+        heart.innerHTML = heartsList[Math.floor(Math.random() * heartsList.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 20 + 12) + 'px';
+        heart.style.animationDuration = Math.random() * 15 + 12 + 's';
+        heart.style.animationDelay = Math.random() * 10 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => {
+            heart.remove();
+        }, 25000);
+    }
+    
+    for (let i = 0; i < 10; i++) {
+        setTimeout(() => createBackgroundHeart(), i * 700);
+    }
+    setInterval(() => {
+        if (document.querySelectorAll('.bg-heart').length < 20) {
+            createBackgroundHeart();
+        }
+    }, 4500);
+</script>
+</body>
+</html>
